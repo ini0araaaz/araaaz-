@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araaaz - MyStory Bag | ₹200 Bracelet</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffccd5 50%, #ffd6e7 100%);
+            color: #6b4a5d;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: #ff6b9d;
+            animation: confetti-fall 8s infinite;
+            z-index: 1;
+        }
+        
+        .confetti:nth-child(1) { background: #ff6b9d; left: 5%; animation-delay: 0s; animation-duration: 6s; }
+        .confetti:nth-child(2) { background: #ff914d; left: 15%; animation-delay: 1s; animation-duration: 7s; }
+        .confetti:nth-child(3) { background: #ffd93d; left: 25%; animation-delay: 2s; animation-duration: 5s; }
+        .confetti:nth-child(4) { background: #6bcb77; left: 35%; animation-delay: 0.5s; animation-duration: 8s; }
+        .confetti:nth-child(5) { background: #4d96ff; left: 45%; animation-delay: 1.5s; animation-duration: 6s; }
+        .confetti:nth-child(6) { background: #ff6b9d; left: 55%; animation-delay: 2.5s; animation-duration: 7s; }
+        .confetti:nth-child(7) { background: #ff914d; left: 65%; animation-delay: 0.8s; animation-duration: 5s; }
+        .confetti:nth-child(8) { background: #ffd93d; left: 75%; animation-delay: 1.2s; animation-duration: 8s; }
+        .confetti:nth-child(9) { background: #6bcb77; left: 85%; animation-delay: 2.2s; animation-duration: 6s; }
+        .confetti:nth-child(10) { background: #4d96ff; left: 95%; animation-delay: 0.3s; animation-duration: 7s; }
+        .confetti:nth-child(11) { background: #ff6b9d; left: 8%; animation-delay: 3s; animation-duration: 5s; }
+        .confetti:nth-child(12) { background: #ff914d; left: 18%; animation-delay: 3.5s; animation-duration: 8s; }
+        .confetti:nth-child(13) { background: #ffd93d; left: 28%; animation-delay: 4s; animation-duration: 6s; }
+        .confetti:nth-child(14) { background: #6bcb77; left: 38%; animation-delay: 3.2s; animation-duration: 7s; }
+        .confetti:nth-child(15) { background: #4d96ff; left: 48%; animation-delay: 4.5s; animation-duration: 5s; }
+        .confetti:nth-child(16) { background: #ff6b9d; left: 58%; animation-delay: 3.8s; animation-duration: 8s; }
+        .confetti:nth-child(17) { background: #ff914d; left: 68%; animation-delay: 4.2s; animation-duration: 6s; }
+        .confetti:nth-child(18) { background: #ffd93d; left: 78%; animation-delay: 3.3s; animation-duration: 7s; }
+        .confetti:nth-child(19) { background: #6bcb77; left: 88%; animation-delay: 4.8s; animation-duration: 5s; }
+        .confetti:nth-child(20) { background: #4d96ff; left: 92%; animation-delay: 3.6s; animation-duration: 8s; }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .confetti-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8ba7 100%);
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .brand-name {
+            font-size: 3.5rem;
+            font-weight: bold;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        .tagline { font-size: 1.2rem; font-style: italic; opacity: 0.95; }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .product-section {
+            background: #fff;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+            text-align: center;
+            border: 3px solid #ffccd5;
+        }
+        
+        .product-title { font-size: 2.5rem; color: #ff6b9d; margin-bottom: 1rem; font-weight: bold; }
+        
+        .price { 
+            font-size: 4rem; 
+            color: #ff8ba7; 
+            font-weight: bold; 
+            margin: 1.5rem 0; 
+            text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.3);
+            animation: price-pulse 2s infinite;
+        }
+        
+        @keyframes price-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .price-tag { font-size: 1.5rem; color: #6b4a5d; margin-bottom: 2rem; }
+        .description { font-size: 1.1rem; margin: 2rem 0; color: #7d5a6d; }
+        
+        .features { background: #fff0f5; padding: 2rem; border-radius: 15px; margin: 2rem 0; border: 2px solid #ffccd5; }
+        .features h3 { color: #ff6b9d; margin-bottom: 1.5rem; font-size: 1.8rem; }
+        .features ul { list-style: none; text-align: left; margin-left: 1rem; }
+        .features li { padding: 0.8rem 0; font-size: 1.1rem; border-bottom: 1px solid #ffccd5; }
+        .features li:last-child { border-bottom: none; }
+        .features li::before { content: "✨ "; color: #ff8ba7; margin-right: 0.5rem; }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8ba7 100%);
+            color: #fff;
+            padding: 1.5rem 4rem;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 2rem 0;
+            font-weight: bold;
+            box-shadow: 0 6px 25px rgba(255, 107, 157, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 30px rgba(255, 107, 157, 0.6);
+        }
+        
+        .mystory-bag { 
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6f2 100%); 
+            padding: 2rem; 
+            border-radius: 15px; 
+            margin: 2rem 0; 
+            border: 3px solid #ff6b9d; 
+        }
+        
+        .mystory-bag h3 { color: #ff6b9d; font-size: 2rem; margin-bottom: 1rem; }
+        .mystory-bag p { font-size: 1.1rem; color: #7d5a6d; }
+        
+        .contact-section { background: #fff; padding: 2rem; border-radius: 15px; margin: 2rem 0; text-align: center; border: 2px solid #ffccd5; }
+        .contact-section h3 { color: #ff6b9d; margin-bottom: 1rem; font-size: 1.8rem; }
+        .contact-info { font-size: 1.1rem; color: #6b4a5d; }
+        
+        .email-box { 
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6f2 100%); 
+            padding: 1.5rem; 
+            border-radius: 15px; 
+            margin: 1.5rem 0; 
+            border: 3px solid #ff6b9d; 
+        }
+        
+        .email-box h3 { color: #ff6b9d; margin-bottom: 0.5rem; font-size: 1.3rem; }
+        .email-box a { color: #ff6b9d; font-size: 1.3rem; font-weight: bold; text-decoration: none; }
+        .email-box a:hover { color: #ff8ba7; }
+        
+        .footer { 
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8ba7 100%); 
+            color: #fff; 
+            text-align: center; 
+            padding: 2rem 0; 
+            margin-top: 3rem;
+            box-shadow: 0 -4px 15px rgba(255, 107, 157, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .brand-slogan { font-style: italic; opacity: 0.95; margin-top: 0.5rem; }
+        
+        @media (max-width: 768px) {
+            .brand-name { font-size: 2.5rem; letter-spacing: 4px; }
+            .product-title { font-size: 2rem; }
+            .price { font-size: 3rem; }
+            .cta-button { padding: 1.2rem 3rem; font-size: 1.3rem; }
+            .container { padding: 1rem; }
+            .product-section { padding: 2rem 1rem; }
+            .confetti { width: 10px; height: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Background -->
+    <div class="confetti-background">
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+    </div>
+    
+    <header class="header">
+        <div class="brand-name">Araaaz</div>
+        <div class="tagline">Handcrafted Bracelets with Love</div>
+    </header>
+    
+    <div class="container">
+        <section class="product-section">
+            <h1 class="product-title">MyStory Bag</h1>
+            <p class="description">
+                🌸 Discover your unique story with our special MyStory Bag! 
+                Each bag contains one beautifully handcrafted bracelet that tells your tale.
+            </p>
+            
+            <div class="price">₹200</div>
+            <div class="price-tag">One Bracelet • One Story • Unlimited Joy 💕</div>
+            
+            <div class="mystory-bag">
+                <h3>🎁 What's Inside Your MyStory Bag?</h3>
+                <p>One exclusive handcrafted bracelet, carefully made with premium materials. 
+                Each bracelet is unique and comes in a beautiful bag ready for you to wear or gift.</p>
+            </div>
+            
+            <div class="features">
+                <h3>Why Choose Araaaz?</h3>
+                <ul>
+                    <li>Handcrafted with care in Srinagar</li>
+                    <li>Premium quality materials</li>
+                    <li>Unique design for every bracelet</li>
+                    <li>Perfect for gifts or personal wear</li>
+                    <li>Affordable luxury at just ₹200</li>
+                    <li>Eco-friendly packaging</li>
+                </ul>
+            </div>
+            
+            <a href="mailto:hashirinayaa@gmail.com?subject=Order%20MyStory%20Bag%20-%20₹200&body=Hi%20Araaaz!%0D%0A%0D%0AI%20would%20like%20to%20order%20the%20MyStory%20Bag%20for%20₹200.%0D%0A%0D%0AMy%20Details:%0D%0AName:%20_%0D%0AAddress:%20_%0D%0APhone:%20_" class="cta-button">
+                📧 Order Now via Email
+            </a>
+            
+            <div class="email-box">
+                <h3>📧 Or Email Us Directly:</h3>
+                <a href="mailto:hashirinayaa@gmail.com">hashirinayaa@gmail.com</a>
+            </div>
+            
+            <p style="margin-top: 1.5rem; color: #ff6b9d; font-size: 1rem;">
+                📦 Fast delivery across Jammu & Kashmir<br>
+                💝 Perfect gift for friends & loved ones
+            </p>
+        </section>
+        
+        <section class="contact-section">
+            <h3>📞 Contact Us</h3>
+            <div class="contact-info">
+                <p><strong>Araaaz Bracelets</strong></p>
+                <p>Srinagar, Jammu and Kashmir</p>
+                <p>Email: <a href="mailto:hashirinayaa@gmail.com" style="color: #ff6b9d;">hashirinayaa@gmail.com</a></p>
+            </div>
+        </section>
+    </div>
+    
+    <footer class="footer">
+        <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">Araaaz</div>
+        <div class="brand-slogan">"Every bracelet tells a story"</div>
+        <div style="margin-top: 1rem; opacity: 0.95;">
+            © 2026 Araaaz Bracelets. Made with love in Srinagar 💕
+        </div>
+    </footer>
+</body>
+</html>
